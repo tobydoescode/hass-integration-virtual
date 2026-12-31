@@ -55,4 +55,4 @@ Tests use `MockConfigEntry` from `pytest-homeassistant-custom-component`. Covera
 
 ## CI
 
-Two workflows: `ci.yml` (ruff, pyright, pytest with coverage artifact) and `validate.yaml` (HACS + hassfest validation). Pre-commit runs ruff check/format and gitleaks.
+Two workflows: `ci.yml` (ruff, pyright, pytest with coverage artifact) and `validate.yaml` (HACS + hassfest validation). The steps are not in this repository: both workflow files call shared workflows in [tobydoescode/pipeline-config](https://github.com/tobydoescode/pipeline-config), pinned to a release. Change a step there, not here. Pre-commit runs ruff check/format and gitleaks.
