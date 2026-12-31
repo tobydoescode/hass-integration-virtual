@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "github>tobydoescode/renovate-config//presets/python#v0.1.0"
   ],
   "assignees": [
     "tobydoescode"
@@ -11,9 +12,7 @@
       "matchDepNames": [
         "python"
       ],
-      "description": "One PR for every Python pin, so they cannot move independently. Cap below 3.15 until pydantic-core ships cp315 wheels (PyO3 currently caps at 3.14).",
-      "groupName": "python",
-      "separateMinorPatch": false,
+      "description": "Cap below 3.15 until pydantic-core ships cp315 wheels (PyO3 currently caps at 3.14). Grouping of the Python pins comes from the shared python preset.",
       "allowedVersions": "<3.15"
     },
     {
@@ -26,21 +25,6 @@
         "pytest*",
         "ruff"
       ]
-    }
-  ],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "description": "Track requires-python, which no built-in manager updates, so it moves with .python-version instead of silently drifting behind it",
-      "managerFilePatterns": [
-        "/^pyproject\\.toml$/"
-      ],
-      "matchStrings": [
-        "requires-python\\s*=\\s*\"[^\"]*?(?<currentValue>\\d+\\.\\d+)\""
-      ],
-      "depNameTemplate": "python",
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "docker"
     }
   ]
 }
